@@ -1,3 +1,5 @@
+> ❌ **测试反例夹具（禁止模仿）**：本文件故意保留 AI 文字墙、8 列宽表、裸编号与套话，仅用于 `scripts/lint_readability.py` 回归测试。正例见 [good-human-first.md](../../examples/good-human-first.md)。
+
 # 账号手机换绑功能验证报告
 
 这是一个非常好的问题，好的，我来为您详细说明本次账号手机换绑功能的整体测试执行情况。

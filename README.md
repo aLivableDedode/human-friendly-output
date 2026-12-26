@@ -36,15 +36,15 @@ git clone https://github.com/aLivableDedode/human-friendly-output.git .agents/sk
 
 ## 效果对比
 
-- 改造前文字墙示例：[examples/before-wall-of-text.md](examples/before-wall-of-text.md)（8 列宽表、裸编号、套话、长段落、失败被埋没）
-- 改造后人类视图示例：[examples/after-human-first.md](examples/after-human-first.md)（保留全部事实，30 秒决策头 + 异常置顶 + 折叠明细）
+- 示范正例：[examples/good-human-first.md](examples/good-human-first.md)（30 秒决策头 + 异常置顶 + 折叠明细，零信息丢失）
+- 反例测试夹具：[tests/fixtures/bad-wall-of-text.md](tests/fixtures/bad-wall-of-text.md)（仅用于脚本测试，包含 8 列宽表与文字墙）
 
 ## 本地检查与测试
 
 使用 Python 3.9+ 标准库即可运行，无需额外依赖：
 
 ```bash
-python3 -B scripts/lint_readability.py examples/after-human-first.md --strict --require-decision-header
+python3 -B scripts/lint_readability.py examples/good-human-first.md --strict --require-decision-header
 python3 -B -m unittest discover -s tests -v
 ```
 
@@ -67,9 +67,10 @@ human-friendly-output/
 ├── scripts/
 │   └── lint_readability.py               # Markdown 可读性自动检查脚本
 ├── examples/
-│   ├── before-wall-of-text.md            # 典型 AI 文字墙反例
-│   └── after-human-first.md              # 零信息丢失改造正例
+│   └── good-human-first.md               # 唯一示范正例（零信息丢失改造）
 └── tests/
+    ├── fixtures/
+    │   └── bad-wall-of-text.md           # 仅供测试的反例夹具（禁止模仿）
     └── test_lint_readability.py          # 单元测试与自检回归
 ```
 

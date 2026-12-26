@@ -72,13 +72,21 @@ class LintRuleTests(unittest.TestCase):
 
 class RepoArtifactsTests(unittest.TestCase):
     def test_before_and_after_examples(self):
-        before = (REPO_ROOT / "examples/before-wall-of-text.md").read_text(encoding="utf-8")
+        before = (REPO_ROOT / "tests/fixtures/bad-wall-of-text.md").read_text(encoding="utf-8")
         before_rules = {f["rule"] for f in linter.lint_text(before, require_decision_header=True)}
         for expected in ("WIDE_TABLE", "BARE_ID_CLUSTER", "AI_FILLER", "LONG_PARAGRAPH", "UNGROUPED_LONG_LIST"):
             self.assertIn(expected, before_rules)
 
-        after = (REPO_ROOT / "examples/after-human-first.md").read_text(encoding="utf-8")
+        after = (REPO_ROOT / "examples/good-human-first.md").read_text(encoding="utf-8")
         self.assertEqual(linter.lint_text(after, require_decision_header=True), [])
+
+    def test_examples_directory_contains_only_passing_positive_examples(self):
+        example_files = sorted((REPO_ROOT / "examples").glob("*.md"))
+        self.assertTrue(example_files, "examples/ should contain at least one positive example")
+        for path in example_files:
+            content = path.read_text(encoding="utf-8")
+            findings = linter.lint_text(content, path.name, require_decision_header=True)
+            self.assertEqual(findings, [], f"{path.name} in examples/ failed strict lint: {findings}")
 
     def test_dogfood_skill_and_readme_strict(self):
         for rel in ("SKILL.md", "README.md"):
@@ -100,7 +108,7 @@ class RepoArtifactsTests(unittest.TestCase):
         self.assertEqual(payload["error_count"], 0)
 
         bad = subprocess.run(
-            [sys.executable, "-B", script, str(REPO_ROOT / "examples/before-wall-of-text.md"), "--strict"],
+            [sys.executable, "-B", script, str(REPO_ROOT / "tests/fixtures/bad-wall-of-text.md"), "--strict"],
             capture_output=True,
             text=True,
             check=False,
